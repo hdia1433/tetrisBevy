@@ -3,4 +3,15 @@ name = "tetris"
 version = "0.1.0"
 edition = "2024"
 
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+strip = true
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+
 [dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["2d"] }
